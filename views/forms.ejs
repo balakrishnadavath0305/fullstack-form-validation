@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Contact Form</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <h1>Contact Us</h1>
+  <form action="/submit" method="POST" onsubmit="return validateForm()">
+    <label>Full Name:<br>
+      <input type="text" name="name" id="name" required>
+    </label><br><br>
+
+    <label>Email:<br>
+      <input type="email" name="email" id="email" required>
+    </label><br><br>
+
+    <label>Phone:<br>
+      <input type="text" name="phone" id="phone" required>
+    </label><br><br>
+
+    <label>Message:<br>
+      <textarea name="message" id="message" rows="4" cols="30" required></textarea>
+    </label><br><br>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <!-- Inline client-side validation -->
+  <script>
+    function validateForm() {
+      const phone = document.getElementById("phone").value;
+      const phoneRegex = /^[0-9]{10}$/;
+
+      if (!phoneRegex.test(phone)) {
+        alert("Phone number must be exactly 10 digits.");
+        return false;
+      }
+
+      return true;
+    }
+  </script>
+</body>
+</html>
